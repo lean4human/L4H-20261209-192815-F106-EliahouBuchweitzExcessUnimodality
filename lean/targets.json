@@ -9,5 +9,36 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-192815-F106-EliahouBuchweitzExcessUnimodality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For $n\\ge 1$, define the Buchweitz excess\n$$\n\\beta_A(n)=|nA|-(2n-1)(|A|-1)\n$$\nusing integer arithmetic. Is $\\beta_A$ weakly unimodal for every finite $A\\subseteq\\mathbb{Z}$? In particular, does weak unimodality always hold when $A$ is the gapset of a numerical semigroup?\n\nWeak unimodality means that there is a positive integer $p$ such that $\\beta_A(i)\\le\\beta_A(j)$ whenever $1\\le i\\le j\\le p$, and $\\beta_A(i)\\ge\\beta_A(j)$ whenever $p\\le i\\le j$.",
+          "title": "Eliahou et al.’s Question 4.2 on unimodality of the Buchweitz excess",
+          "value": "Weak unimodality would force every upper level set of the excess to be an integer interval. The question tests this stronger constraint on the full signed sequence."
+        },
+        "zh": {
+          "statement": "对 $n\\ge 1$，在整数中定义 Buchweitz 超额函数\n$$\n\\beta_A(n)=|nA|-(2n-1)(|A|-1)\n$$\n对每个有限集 $A\\subseteq\\mathbb{Z}$，$\\beta_A$ 都是弱单峰的吗？特别地，当 $A$ 是数值半群的缺集时，弱单峰性是否总成立？\n\n弱单峰性指存在正整数 $p$，使得当 $1\\le i\\le j\\le p$ 时，$\\beta_A(i)\\le\\beta_A(j)$，且当 $p\\le i\\le j$ 时，$\\beta_A(i)\\ge\\beta_A(j)$。",
+          "title": "Eliahou 等人关于 Buchweitz 超额函数单峰性的第 4.2 题",
+          "value": "弱单峰性会使超额函数的每个上水平集都是整数区间。本题考察这种约束是否适用于完整的带符号序列。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Shalom Eliahou",
+          "Juan Ignacio García-García",
+          "Daniel Marín-Aragón",
+          "Alberto Vigneron-Tenorio"
+        ],
+        "locator": "§4, Question 4.2, p. 12. Definition 1.1, p. 2, defines the function on all positive integers. Section 2, p. 3, defines the iterated sumset.",
+        "path": "README.md",
+        "prior_credit": "The four authors posed Question 4.2 and supplied the formulas that answer it in Proposition 3.7 of the same version. At $k=1$ their numerical semigroup has a gapset $G$ with $\\beta_G(2)=-2$, $\\beta_G(3)=-4$ and $\\beta_G(9)=2$. A mode at or above $3$ contradicts the first two values. A mode at or below $3$ contradicts the last two. Thus the original formulas refute both the gapset and finite-set assertions. The cited TrureTuring realization theorem gives another gapset with positive support $\\{2,4\\}$.",
+        "revision": "541a89828d85b4ff8c2751bf2bb3c8b15abec706",
+        "sha256": "3f949d09baad0a4b37c3e5b505da6b1dd16fe5ffc349e086ffca3d7de7767d0a"
+      },
+      "state": "preparing",
+      "target_digest": "3de5fd8d63934c19a480ff4c328d7a12bf09f3787f5748aa4ffa1435d1e92766"
+    }
+  }
 }
