@@ -24,6 +24,30 @@
           "value": "弱单峰性会使超额函数的每个上水平集都是整数区间。本题考察这种约束是否适用于完整的带符号序列。"
         }
       },
+      "review": {
+        "boundary_cases": "The index one and the peak are included in the relevant order ranges, index zero is excluded, and the input sets include the empty set and singletons.",
+        "correspondence": {
+          "conclusion": "The target asks for a positive peak for every finite integer set, with weak increase up to the peak and weak decrease along the entire tail.",
+          "correspondence": "Integer finsets, pointwise natural scalar iteration and integer subtraction reproduce the input domain, iterated sumsets and signed excess. The peak predicate reproduces both order conditions.",
+          "definitions": "Definition One point One gives the signed excess on positive indices. Section Two gives iterated sumsets. The manuscript spells out unimodality with a positive peak and weak comparisons on both sides.",
+          "hypotheses": "The input is any finite integer set and the sumset order is a positive integer. A numerical semigroup gapset is a finite complement in the nonnegative integers and is viewed in the integers.",
+          "reviewer": "site-review-ZbirEpUmZuIQMwukLK9cC1GF_df6ES-TWtgafHn5PV0",
+          "scope": "The target covers the full Question Four point Two and its gapset case. The interval and universal realization questions are separate. Universal realization supplies an independent source of a counterexample.",
+          "source_statement": "Question Four point Two on page twelve asks whether the Buchweitz excess is unimodal, carrying over the finite integer set and numerical semigroup gapset scopes of the preceding question."
+        },
+        "dependencies": "The target uses pointwise finite-set addition, cardinalities and integer arithmetic. The separate Lean disproof uses the pinned universal realization theorem and transports its finite gapset to the integers.",
+        "domains": "The sets consist of arbitrary integers, their sumset orders and order indices are positive naturals, and all values of the excess lie in the integers.",
+        "evidence": {
+          "audit_sha256": "23cc8cb36a96431ee417e92363bc649eae3ce354e4145312e4ca8efa454a3957",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7d0f57480c3080bfa16a6b6966778e5a828702ef9cd9e9fb7f2ac3a37d6fff39"
+        },
+        "nonvacuity": "The question has concrete instances including singleton sets and numerical semigroup gapsets. The signed formula and mode condition apply even to an empty input set.",
+        "preparer": "site-publication-34e67bd8613c598a6312f7bc1325b90af7ef959e",
+        "reviewer": "site-review-ZbirEpUmZuIQMwukLK9cC1GF_df6ES-TWtgafHn5PV0",
+        "source_sha256": "c028e9d68bd61618eb5d339c8d34c44e481190abf42b86241413ccabf309529f",
+        "target_digest": "3de5fd8d63934c19a480ff4c328d7a12bf09f3787f5748aa4ffa1435d1e92766"
+      },
       "source": {
         "authors": [
           "Shalom Eliahou",
@@ -37,7 +61,7 @@
         "revision": "34e67bd8613c598a6312f7bc1325b90af7ef959e",
         "sha256": "c028e9d68bd61618eb5d339c8d34c44e481190abf42b86241413ccabf309529f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3de5fd8d63934c19a480ff4c328d7a12bf09f3787f5748aa4ffa1435d1e92766"
     }
   }
