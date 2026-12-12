@@ -33,9 +33,9 @@
         ],
         "locator": "§4, Question 4.2, p. 12. Definition 1.1, p. 2, defines the function on all positive integers. Section 2, p. 3, defines the iterated sumset.",
         "path": "README.md",
-        "prior_credit": "The four authors posed Question 4.2 and supplied the formulas that answer it in Proposition 3.7 of the same version. At $k=1$ their numerical semigroup has a gapset $G$ with $\\beta_G(2)=-2$, $\\beta_G(3)=-4$ and $\\beta_G(9)=2$. A mode at or above $3$ contradicts the first two values. A mode at or below $3$ contradicts the last two. Thus the original formulas refute both the gapset and finite-set assertions. The cited TrureTuring realization theorem gives another gapset with positive support $\\{2,4\\}$.",
-        "revision": "541a89828d85b4ff8c2751bf2bb3c8b15abec706",
-        "sha256": "3f949d09baad0a4b37c3e5b505da6b1dd16fe5ffc349e086ffca3d7de7767d0a"
+        "prior_credit": "Shalom Eliahou, Juan Ignacio García-García, Daniel Marín-Aragón and Alberto Vigneron-Tenorio posed Question 4.2. Setting the parameter to one in the same preprint's proof of Proposition Three point Seven gives a numerical semigroup gapset whose second, third and ninth excess values are minus two, minus four and two. A mode at or after the third index violates weak increase between the second and third indices. A mode at or before the third index violates weak decrease between the third and ninth indices. This gapset refutes both the gapset assertion and the assertion for all finite integer sets. The Trureturing theorem for Question 4.3 also supplies a counterexample by realizing a gapset with positive excess exactly at the second and fourth indices.",
+        "revision": "34e67bd8613c598a6312f7bc1325b90af7ef959e",
+        "sha256": "c028e9d68bd61618eb5d339c8d34c44e481190abf42b86241413ccabf309529f"
       },
       "state": "preparing",
       "target_digest": "3de5fd8d63934c19a480ff4c328d7a12bf09f3787f5748aa4ffa1435d1e92766"
