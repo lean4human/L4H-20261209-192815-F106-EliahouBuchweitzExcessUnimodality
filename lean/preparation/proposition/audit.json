@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The quantified type includes the empty set, singletons and sets containing negative integers, consistent with Definition One point One and Example One point Three.",
+      "clause": "finite-integer-sets",
+      "conclusion": "The affirmative universal statement requires the signed excess sequence of each finite integer set to be weakly unimodal.",
+      "definitions": "A Lean integer finset represents a finite subset of the same integer domain, with its cardinality counting distinct elements.",
+      "dependencies": "The target applies the preceding signed excess and weak unimodality definitions directly to each integer finset.",
+      "hypotheses": "Finiteness and integer membership are the only set assumptions. The source also asks expressly about the case of numerical semigroup gapsets.",
+      "nonvacuity": "The source domain has concrete instances, including the singleton consisting of zero and the nonempty gapset in Proposition Three point Seven.",
+      "quantifiers": "The outer universal quantifier ranges over every finite set of integers. Each set has its own existentially quantified candidate peak.",
+      "scope_and_credit": "This is Question Four point Two of Eliahou, García-García, Marín-Aragón and Vigneron-Tenorio, using the domain introduced in Question Four point One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full monoid of nonnegative integers has empty complement. The gapset in Proposition Three point Seven gives a nonempty case with the same membership convention.",
+      "clause": "numerical-semigroup-gapsets",
+      "conclusion": "An affirmative answer for every finite integer set entails the gapset case. A single gapset with a strict valley falsifies both statements.",
+      "definitions": "The gapset is the finite complement in the nonnegative integers of an additive submonoid, with the complement embedded into the integers.",
+      "dependencies": "The injective embedding of the nonnegative integers into the integers preserves addition and distinct sums, including the cardinalities in the excess.",
+      "hypotheses": "The semigroup contains zero, is closed under addition and has finite complement. These conditions define the particular class of test sets.",
+      "nonvacuity": "The source supplies concrete numerical semigroups with finite gapsets, so the particular quantifier has instances among the finite integer sets.",
+      "quantifiers": "The particular question quantifies over every numerical semigroup gapset. The universal finite integer set quantifier already includes its image as a finite integer set.",
+      "scope_and_credit": "Section One defines gapsets and the authors carry this particular scope from Question Four point One into Question Four point Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index one the sumset is the original set. An empty set gives an empty sumset at each positive index, and a singleton gives exactly one sum.",
+      "clause": "iterated-sumsets",
+      "conclusion": "The cardinality used in the excess counts the distinct sums obtainable with the prescribed number of terms.",
+      "definitions": "The pointwise natural scalar action on finsets forms the iterated additive sumset. Its finset representation collapses duplicate resulting sums.",
+      "dependencies": "The imported pointwise finset module supplies the additive sumset operation and its natural scalar iteration.",
+      "hypotheses": "Summands may be taken from the same element repeatedly. Integer addition and the positive summand count agree with Section Two.",
+      "nonvacuity": "For each nonempty input and each positive index, repeating a chosen input element gives a member of the corresponding sumset.",
+      "quantifiers": "For each finite integer set and each positive index, the sums range over all lists of precisely that many summands from the set.",
+      "scope_and_credit": "Section Two on page three gives the sumset recursion and the one-term base case, which agree with the manuscript summand description.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The excess at index one is one. An empty set has excess twice the index less one, and every singleton has excess one at all positive indices.",
+      "clause": "signed-buchweitz-excess",
+      "conclusion": "The Lean expression is Definition One point One in the preprint, with the two factors in the same grouping and the result in the integers.",
+      "definitions": "The excess is the iterated sumset cardinality minus the product of twice the index less one and the original cardinality less one.",
+      "dependencies": "The excess uses the pointwise finset sumset and integer arithmetic from the declared Mathlib imports.",
+      "hypotheses": "The index and both cardinalities enter integer arithmetic before subtraction, as required for signed values and small input sets.",
+      "nonvacuity": "The expression is a total integer-valued function on the stated inputs and admits signed values, including the negative values in the paper witness.",
+      "quantifiers": "The formula determines a signed integer value at each positive index for each finite integer set in the question.",
+      "scope_and_credit": "Definition One point One fixes the signed sequence under review. Notation One point Two defines the positive support used in the nearby interval and realization questions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both branches include the peak, equal indices satisfy either weak comparison, and tied maxima are allowed. The value at index zero lies outside both branches.",
+      "clause": "positive-peak-and-weak-order",
+      "conclusion": "The first comparison puts the earlier value below or equal to the later value. The second puts the later value below or equal to the earlier value.",
+      "definitions": "Weak unimodality is weak increase through the positive peak and weak decrease from the same index over the entire remaining tail.",
+      "dependencies": "The positive peak and comparison orders use the ordinary orders on natural indices and integer values. The target supplies the signed sequence to this predicate.",
+      "hypotheses": "The increasing pair is ordered between one and the peak inclusive. The decreasing pair is ordered above or at the peak, which also ensures its indices are positive.",
+      "nonvacuity": "Constant sequences satisfy the conditions with peak at one. A strict valley at three ordered indices contradicts the first or second comparison for every possible peak.",
+      "quantifiers": "For each eligible set the peak index is existential and positive. Each order clause universally quantifies a pair of natural indices.",
+      "scope_and_credit": "Question Four point Two uses unimodal without a separate convention. The manuscript spells out the ordinary weak finite-peak meaning for the sequence on positive indices.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7d0f57480c3080bfa16a6b6966778e5a828702ef9cd9e9fb7f2ac3a37d6fff39",
+  "repository": "lean4human/L4H-20261209-192815-F106-EliahouBuchweitzExcessUnimodality",
+  "reviewer_operation": "site-review-ZbirEpUmZuIQMwukLK9cC1GF_df6ES-TWtgafHn5PV0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed preprint defines the signed excess on every positive index in Definition One point One and specifies iterated addition in Section Two. Question Four point Two follows the domain statement in Question Four point One and asks for unimodality of the full excess sequence. The audited clauses cover the universal domain, its numerical semigroup gapset case, the iterated sumset, the integer-valued excess and both weak order conditions at a common positive peak. The universal quantifier covers the particular gapset case directly. The original question, the counterexample implicit in the same paper and the later formal realization result retain their respective attributions.",
+  "source_digest": "c028e9d68bd61618eb5d339c8d34c44e481190abf42b86241413ccabf309529f",
+  "target_id": "proposition"
+}

@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "using integer arithmetic. Is $\\beta_A$ weakly unimodal for every finite $A\\subseteq\\mathbb{Z}$?",
+      "id": "finite-integer-sets",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ A : Finset ℤ, BuchweitzUnimodality.WeaklyUnimodal (BuchweitzUnimodality.beta A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In particular, does weak unimodality always hold when $A$ is the gapset of a numerical semigroup?\n\nWeak unimodality means that there is a positive integer $p$",
+      "id": "numerical-semigroup-gapsets",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ A : Finset ℤ, BuchweitzUnimodality.WeaklyUnimodal (BuchweitzUnimodality.beta A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $n$, let $nA=\\{a_1+\\cdots+a_n : a_1,\\ldots,a_n\\in A\\}$, with repetitions allowed.",
+      "id": "iterated-sumsets",
+      "lean_fragment": "/-- Buchweitz's integer-valued excess. Here n • A is the n-fold sumset. -/\ndef BuchweitzUnimodality.beta (A : Finset ℤ) (n : ℕ) : ℤ :=\n  ((n • A).card : ℤ) - (2 * (n : ℤ) - 1) * ((A.card : ℤ) - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n\\ge 1$, define the Buchweitz excess\n$$\n\\beta_A(n)=|nA|-(2n-1)(|A|-1)\n$$\nusing integer arithmetic.",
+      "id": "signed-buchweitz-excess",
+      "lean_fragment": "def BuchweitzUnimodality.beta (A : Finset ℤ) (n : ℕ) : ℤ :=\n  ((n • A).card : ℤ) - (2 * (n : ℤ) - 1) * ((A.card : ℤ) - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Weak unimodality means that there is a positive integer $p$ such that $\\beta_A(i)\\le\\beta_A(j)$ whenever $1\\le i\\le j\\le p$, and $\\beta_A(i)\\ge\\beta_A(j)$ whenever $p\\le i\\le j$.",
+      "id": "positive-peak-and-weak-order",
+      "lean_fragment": "def BuchweitzUnimodality.WeaklyUnimodal (f : ℕ → ℤ) : Prop :=\n  ∃ p : ℕ, 1 ≤ p ∧\n    (∀ i j : ℕ, 1 ≤ i → i ≤ j → j ≤ p → f i ≤ f j) ∧\n    (∀ i j : ℕ, p ≤ i → i ≤ j → f j ≤ f i)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-34e67bd8613c598a6312f7bc1325b90af7ef959e",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition asks whether, for each finite integer set, the full signed excess weakly rises through some positive index and weakly falls thereafter. Its quantifier includes numerical semigroup gapsets. A strict valley in such a gapset settles both forms of the question negatively.",
+      "credit": "Shalom Eliahou, Juan Ignacio García-García, Daniel Marín-Aragón and Alberto Vigneron-Tenorio posed the question. Their proof of Proposition Three point Seven gives a gapset whose second, third and ninth excess values are minus two, minus four and two when the parameter is one. The Trureturing universal realization theorem for Question Four point Three gives a separate gapset example whose second and fourth excess values are positive and whose third is nonpositive.",
+      "motivation": "The Buchweitz excess measures the signed difference between the cardinality of an iterated sumset and the Buchweitz threshold. Weak unimodality would make its upper level sets intervals of indices and would imply the interval property for the Buchweitz set in the preceding question.",
+      "statement": "For $n\\ge 1$, define the Buchweitz excess\n$$\n\\beta_A(n)=|nA|-(2n-1)(|A|-1)\n$$\nusing integer arithmetic. Is $\\beta_A$ weakly unimodal for every finite $A\\subseteq\\mathbb{Z}$? In particular, does weak unimodality always hold when $A$ is the gapset of a numerical semigroup?\n\nWeak unimodality means that there is a positive integer $p$ such that $\\beta_A(i)\\le\\beta_A(j)$ whenever $1\\le i\\le j\\le p$, and $\\beta_A(i)\\ge\\beta_A(j)$ whenever $p\\le i\\le j$.",
+      "title": "Eliahou et al.’s Question 4.2 on unimodality of the Buchweitz excess"
+    },
+    "zh": {
+      "contribution": "Lean 命题问每个有限整数集的完整带符号超额序列是否都存在一个正整数峰位，使序列在峰位前弱增、从峰位起弱降。全称量词涵盖数值半群的缺集。缺集序列出现严格谷值即可同时否证两种问法。",
+      "credit": "Shalom Eliahou、Juan Ignacio García-García、Daniel Marín-Aragón 与 Alberto Vigneron-Tenorio 提出本题。他们在命题三点七的证明中给出的公式将参数取为一时，所得缺集的第二、第三和第九项超额依次为负二、负四和二。Trureturing 针对问题四点三的普遍实现定理还给出另一个缺集例子，其第二项和第四项超额为正，第三项超额非正。",
+      "motivation": "Buchweitz 超额衡量迭代和集的基数与 Buchweitz 阈值之间的带符号差。弱单峰性会使超额函数的每个上水平集都成为整数区间，因而蕴含上一问关于 Buchweitz 集的区间性质。",
+      "statement": "对 $n\\ge 1$，在整数中定义 Buchweitz 超额函数\n$$\n\\beta_A(n)=|nA|-(2n-1)(|A|-1)\n$$\n对每个有限集 $A\\subseteq\\mathbb{Z}$，$\\beta_A$ 都是弱单峰的吗？特别地，当 $A$ 是数值半群的缺集时，弱单峰性是否总成立？\n\n弱单峰性指存在正整数 $p$，使得当 $1\\le i\\le j\\le p$ 时，$\\beta_A(i)\\le\\beta_A(j)$，且当 $p\\le i\\le j$ 时，$\\beta_A(i)\\ge\\beta_A(j)$。",
+      "title": "Eliahou 等人关于 Buchweitz 超额函数单峰性的第 4.2 题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-192815-F106-EliahouBuchweitzExcessUnimodality",
+  "review_scope": {
+    "boundary_cases": "The index one and the peak are included in the relevant order ranges, index zero is excluded, and the input sets include the empty set and singletons.",
+    "correspondence": {
+      "conclusion": "The target asks for a positive peak for every finite integer set, with weak increase up to the peak and weak decrease along the entire tail.",
+      "correspondence": "Integer finsets, pointwise natural scalar iteration and integer subtraction reproduce the input domain, iterated sumsets and signed excess. The peak predicate reproduces both order conditions.",
+      "definitions": "Definition One point One gives the signed excess on positive indices. Section Two gives iterated sumsets. The manuscript spells out unimodality with a positive peak and weak comparisons on both sides.",
+      "hypotheses": "The input is any finite integer set and the sumset order is a positive integer. A numerical semigroup gapset is a finite complement in the nonnegative integers and is viewed in the integers.",
+      "reviewer": "site-review-ZbirEpUmZuIQMwukLK9cC1GF_df6ES-TWtgafHn5PV0",
+      "scope": "The target covers the full Question Four point Two and its gapset case. The interval and universal realization questions are separate. Universal realization supplies an independent source of a counterexample.",
+      "source_statement": "Question Four point Two on page twelve asks whether the Buchweitz excess is unimodal, carrying over the finite integer set and numerical semigroup gapset scopes of the preceding question."
+    },
+    "dependencies": "The target uses pointwise finite-set addition, cardinalities and integer arithmetic. The separate Lean disproof uses the pinned universal realization theorem and transports its finite gapset to the integers.",
+    "domains": "The sets consist of arbitrary integers, their sumset orders and order indices are positive naturals, and all values of the excess lie in the integers.",
+    "nonvacuity": "The question has concrete instances including singleton sets and numerical semigroup gapsets. The signed formula and mode condition apply even to an empty input set.",
+    "preparer": "site-publication-34e67bd8613c598a6312f7bc1325b90af7ef959e",
+    "reviewer": "site-review-ZbirEpUmZuIQMwukLK9cC1GF_df6ES-TWtgafHn5PV0",
+    "source_sha256": "c028e9d68bd61618eb5d339c8d34c44e481190abf42b86241413ccabf309529f",
+    "target_digest": "3de5fd8d63934c19a480ff4c328d7a12bf09f3787f5748aa4ffa1435d1e92766"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shalom Eliahou",
+      "Juan Ignacio García-García",
+      "Daniel Marín-Aragón",
+      "Alberto Vigneron-Tenorio"
+    ],
+    "locator": "§4, Question 4.2, p. 12. Definition 1.1, p. 2, defines the function on all positive integers. Section 2, p. 3, defines the iterated sumset.",
+    "path": "README.md",
+    "prior_credit": "Shalom Eliahou, Juan Ignacio García-García, Daniel Marín-Aragón and Alberto Vigneron-Tenorio posed Question 4.2. Setting the parameter to one in the same preprint's proof of Proposition Three point Seven gives a numerical semigroup gapset whose second, third and ninth excess values are minus two, minus four and two. A mode at or after the third index violates weak increase between the second and third indices. A mode at or before the third index violates weak decrease between the third and ninth indices. This gapset refutes both the gapset assertion and the assertion for all finite integer sets. The Trureturing theorem for Question 4.3 also supplies a counterexample by realizing a gapset with positive excess exactly at the second and fourth indices.",
+    "revision": "34e67bd8613c598a6312f7bc1325b90af7ef959e",
+    "sha256": "c028e9d68bd61618eb5d339c8d34c44e481190abf42b86241413ccabf309529f"
+  },
+  "source_digest": "c028e9d68bd61618eb5d339c8d34c44e481190abf42b86241413ccabf309529f",
+  "sources": {
+    "README.md": {
+      "sha256": "c028e9d68bd61618eb5d339c8d34c44e481190abf42b86241413ccabf309529f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Group.Pointwise.Finset.Basic\nimport Mathlib.Data.Int.Basic\n\nopen scoped Pointwise\n\n/-- Buchweitz's integer-valued excess. Here n • A is the n-fold sumset. -/\ndef BuchweitzUnimodality.beta (A : Finset ℤ) (n : ℕ) : ℤ :=\n  ((n • A).card : ℤ) - (2 * (n : ℤ) - 1) * ((A.card : ℤ) - 1)\n\n/-- Weak increase up to a positive index and weak decrease from that index. -/\ndef BuchweitzUnimodality.WeaklyUnimodal (f : ℕ → ℤ) : Prop :=\n  ∃ p : ℕ, 1 ≤ p ∧\n    (∀ i j : ℕ, 1 ≤ i → i ≤ j → j ≤ p → f i ≤ f j) ∧\n    (∀ i j : ℕ, p ≤ i → i ≤ j → f j ≤ f i)\n\n/-- Eliahou et al., arXiv:2011.09187v2, Question 4.2, p. 12. -/\ndef wishpool_target_prop : Prop :=\n  ∀ A : Finset ℤ, BuchweitzUnimodality.WeaklyUnimodal (BuchweitzUnimodality.beta A)\n",
+    "state": "preparing",
+    "target_digest": "3de5fd8d63934c19a480ff4c328d7a12bf09f3787f5748aa4ffa1435d1e92766"
+  },
+  "target_id": "proposition"
+}
